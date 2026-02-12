@@ -1,0 +1,724 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(135deg, #1e3a8a 0%, #312e81 25%, #581c87 50%, #7c2d12 75%, #1f2937 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Single blue tech pattern to body */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background-image: radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(37, 99, 235, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(29, 78, 216, 0.07) 0%, transparent 50%);
+  animation: subtlePulse 12s ease-in-out infinite;
+}
+
+@keyframes subtlePulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  accent-color: #3b82f6;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glassmorphism {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+
+  .glassmorphism-dark {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+
+  .glassmorphism-card {
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+
+  .glassmorphism-header {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+
+  .glassmorphism-nav {
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.25);
+  }
+
+  .glassmorphism-welcome {
+    background: rgba(30, 58, 138, 0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(59, 130, 246, 0.25);
+  }
+
+  .glassmorphism-stats {
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+
+  .glassmorphism-task {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.25);
+  }
+
+  .glassmorphism-habit {
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.25);
+  }
+
+  .glassmorphism-leaderboard {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+
+  .glassmorphism-analytics {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+
+  .glassmorphism-tabs {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.25);
+  }
+
+  .glassmorphism-tab-active {
+    background: linear-gradient(to right, rgba(59, 130, 246, 0.6), rgba(147, 51, 234, 0.6));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 16px 0 rgba(59, 130, 246, 0.3);
+  }
+
+  .glassmorphism-dialog {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .glassmorphism-input {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .glassmorphism-select {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.25);
+  }
+
+  .glassmorphism-button {
+    background: linear-gradient(to right, rgba(59, 130, 246, 0.5), rgba(147, 51, 234, 0.5));
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 16px 0 rgba(59, 130, 246, 0.25);
+  }
+
+  .glassmorphism-badge {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px 0 rgba(31, 38, 135, 0.2);
+  }
+
+  .glassmorphism-tooltip {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  /* Profile card glassmorphism */
+  .glassmorphism-profile {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+
+  /* Achievement cards */
+  .glassmorphism-achievement {
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.25);
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Blob animation */
+@keyframes blob {
+  0% {
+    transform: translate(100px, 100px) scale(1);
+  }
+  33% {
+    transform: translate(100px, 100px) scale(1.1) rotate(120deg);
+  }
+  66% {
+    transform: translate(100px, 100px) scale(0.9) rotate(240deg);
+  }
+  100% {
+    transform: translate(100px, 100px) scale(1) rotate(360deg);
+  }
+}
+
+.animate-blob {
+  animation: blob 10s infinite alternate;
+  opacity: 0.2;
+}
+
+/* Fallback CSS animations for dotted lines */
+@keyframes dashFlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -450;
+  }
+}
+
+@keyframes energyFlow {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    stroke-dashoffset: -350;
+    opacity: 0.4;
+  }
+}
+
+/* Apply fallback animations */
+.circuit-trace {
+  animation: dashFlow 6s infinite linear;
+}
+
+.circuit-trace:nth-child(2) {
+  animation-delay: 0.8s;
+}
+
+.circuit-trace:nth-child(3) {
+  animation-delay: 1.6s;
+}
+
+.energy-flow {
+  animation: energyFlow 5s infinite linear;
+}
+
+.energy-flow:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.energy-flow:nth-child(3) {
+  animation-delay: 2s;
+}
+
+/* Enhanced glassmorphism hover effects - Fixed flickering */
+.glassmorphism:hover,
+.glassmorphism-dark:hover,
+.glassmorphism-card:hover,
+.glassmorphism-header:hover,
+.glassmorphism-nav:hover,
+.glassmorphism-welcome:hover,
+.glassmorphism-stats:hover,
+.glassmorphism-task:hover,
+.glassmorphism-habit:hover,
+.glassmorphism-leaderboard:hover,
+.glassmorphism-analytics:hover,
+.glassmorphism-tabs:hover,
+.glassmorphism-input:hover,
+.glassmorphism-select:hover,
+.glassmorphism-profile:hover,
+.glassmorphism-achievement:hover {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5);
+}
+
+/* Dialog specific styles - No hover effects to prevent flickering */
+.glassmorphism-dialog {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+}
+
+/* Remove hover effects from dialog to prevent flickering */
+.glassmorphism-dialog:hover {
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.glassmorphism-button:hover {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px 0 rgba(59, 130, 246, 0.4);
+}
+
+.glassmorphism-badge:hover {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px 0 rgba(31, 38, 135, 0.3);
+}
+
+/* Prevent dialog content from inheriting hover effects */
+.glassmorphism-dialog * {
+  pointer-events: auto;
+}
+
+.glassmorphism-dialog .glassmorphism-input:hover,
+.glassmorphism-dialog .glassmorphism-select:hover {
+  transform: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glassmorphism-dialog .glassmorphism-button:hover {
+  transform: scale(1.02);
+}
+
+/* Input focus states */
+.glassmorphism-input:focus {
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Enhanced Select focus states */
+.glassmorphism-select:focus {
+  border: 1px solid rgba(96, 165, 250, 0.5);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), 0 4px 16px 0 rgba(31, 38, 135, 0.25);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Tab active state enhancement */
+.glassmorphism-tab-active {
+  position: relative;
+}
+
+.glassmorphism-tab-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(147, 51, 234, 0.1));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Dark theme specific adjustments */
+@media (prefers-color-scheme: dark) {
+  .glassmorphism-welcome {
+    background: rgba(30, 64, 175, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(30, 58, 138, 0.3);
+  }
+}
+
+/* SOLID DROPDOWN STYLES - NO GLASSMORPHISM - ENHANCED READABILITY */
+/* Remove all blur effects and use solid backgrounds for dropdowns */
+
+/* Target the actual shadcn select dropdown content - SOLID BACKGROUND */
+[data-radix-select-content] {
+  background: #111827 !important; /* Even darker solid background */
+  backdrop-filter: none !important; /* Remove blur */
+  -webkit-backdrop-filter: none !important; /* Remove blur */
+  border: 2px solid #374151 !important; /* Stronger border */
+  box-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.9) !important; /* Stronger shadow */
+  border-radius: 8px !important;
+  color: #ffffff !important; /* Pure white text */
+  opacity: 1 !important; /* Force full opacity */
+  z-index: 9999 !important; /* Ensure it's on top */
+}
+
+/* Target select items - SOLID BACKGROUND */
+[data-radix-select-item] {
+  background: transparent !important;
+  color: #ffffff !important; /* Pure white text */
+  padding: 12px 16px !important;
+  margin: 2px !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease !important;
+  backdrop-filter: none !important; /* Remove blur */
+  -webkit-backdrop-filter: none !important; /* Remove blur */
+  border: none !important;
+  opacity: 1 !important; /* Force full opacity */
+  font-weight: 500 !important; /* Make text bolder */
+}
+
+/* BLUE HOVER EFFECTS - NO WHITE */
+[data-radix-select-item]:hover,
+[data-radix-select-item][data-highlighted] {
+  background: rgba(59, 130, 246, 0.6) !important; /* Blue hover background */
+  color: #ffffff !important; /* Pure white text */
+  backdrop-filter: none !important; /* Remove blur */
+  -webkit-backdrop-filter: none !important; /* Remove blur */
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  opacity: 1 !important; /* Force full opacity */
+}
+
+[data-radix-select-item][data-state="checked"] {
+  background: #3b82f6 !important; /* Solid blue for selected */
+  color: #ffffff !important; /* Pure white text */
+  backdrop-filter: none !important; /* Remove blur */
+  -webkit-backdrop-filter: none !important; /* Remove blur */
+  border: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important; /* Force full opacity */
+  font-weight: 600 !important; /* Make selected text even bolder */
+}
+
+/* Target the select viewport */
+[data-radix-select-viewport] {
+  padding: 6px !important;
+  background: #111827 !important; /* Match content background */
+  opacity: 1 !important; /* Force full opacity */
+}
+
+/* Target the select trigger when open - keep glassmorphism for trigger only */
+[data-radix-select-trigger][data-state="open"] {
+  background: rgba(0, 0, 0, 0.8) !important; /* More opaque */
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(96, 165, 250, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+  color: #ffffff !important; /* Ensure trigger text is white */
+}
+
+/* Make sure trigger text is always visible */
+[data-radix-select-trigger] {
+  color: #ffffff !important;
+  font-weight: 500 !important;
+}
+
+/* Target select value text specifically */
+[data-radix-select-value] {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+}
+
+/* Target select placeholder */
+[data-radix-select-trigger][data-placeholder] {
+  color: #d1d5db !important; /* Light gray for placeholder */
+  opacity: 1 !important;
+}
+
+/* Scrollbar for select content */
+[data-radix-select-content]::-webkit-scrollbar {
+  width: 8px;
+}
+
+[data-radix-select-content]::-webkit-scrollbar-track {
+  background: #1f2937;
+  border-radius: 4px;
+}
+
+[data-radix-select-content]::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 4px;
+}
+
+[data-radix-select-content]::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Simple fade animation for dropdown */
+@keyframes selectDropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-radix-select-content] {
+  animation: selectDropdownFadeIn 0.15s ease-out !important;
+}
+
+/* Additional fixes for dialog dropdowns specifically - BLUE HOVER */
+.glassmorphism-dialog [data-radix-select-content] {
+  background: #0f172a !important; /* Even darker for dialog context */
+  border: 2px solid #475569 !important; /* Stronger border in dialog */
+  box-shadow: 0 25px 50px 0 rgba(0, 0, 0, 0.95) !important; /* Stronger shadow in dialog */
+}
+
+.glassmorphism-dialog [data-radix-select-item] {
+  color: #ffffff !important;
+  font-weight: 500 !important;
+}
+
+.glassmorphism-dialog [data-radix-select-item]:hover,
+.glassmorphism-dialog [data-radix-select-item][data-highlighted] {
+  background: rgba(59, 130, 246, 0.7) !important; /* Blue hover in dialog */
+  color: #ffffff !important;
+}
+
+.glassmorphism-dialog [data-radix-select-item][data-state="checked"] {
+  background: #2563eb !important; /* Darker blue for dialog */
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Force all text in dropdowns to be visible */
+[data-radix-select-content] *,
+[data-radix-select-item] *,
+[data-radix-select-viewport] * {
+  color: inherit !important;
+  opacity: 1 !important;
+}
+
+/* Fix selection highlight in dropdowns - Use blue selection instead of white */
+[data-radix-select-content] *::selection {
+  background: rgba(59, 130, 246, 0.4) !important;
+  color: #ffffff !important;
+}
+
+[data-radix-select-item] *::selection {
+  background: rgba(59, 130, 246, 0.4) !important;
+  color: #ffffff !important;
+}
+
+/* Better approach: Disable text selection in dropdown items to prevent any selection issues */
+[data-radix-select-item] {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+[data-radix-select-content] {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Override browser default selection styles completely for dropdowns */
+[data-radix-select-content] ::selection,
+[data-radix-select-item] ::selection,
+[data-radix-select-viewport] ::selection {
+  background: rgba(59, 130, 246, 0.3) !important;
+  color: #ffffff !important;
+}
+
+/* GLOBAL DROPDOWN FIXES - Apply blue hover to ALL dropdowns */
+/* This targets any dropdown component that might not be caught by the above selectors */
+[role="option"]:hover,
+[role="option"][data-highlighted],
+[role="option"][aria-selected="true"]:hover {
+  background: rgba(59, 130, 246, 0.6) !important;
+  color: #ffffff !important;
+}
+
+[role="option"][aria-selected="true"] {
+  background: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* Target any other potential dropdown selectors */
+.select-item:hover,
+.dropdown-item:hover,
+[data-select-item]:hover {
+  background: rgba(59, 130, 246, 0.6) !important;
+  color: #ffffff !important;
+}
+
+/* Ensure combobox dropdowns also follow the blue theme */
+[role="listbox"] [role="option"]:hover,
+[role="listbox"] [role="option"][data-highlighted] {
+  background: rgba(59, 130, 246, 0.6) !important;
+  color: #ffffff !important;
+}
+
+/* Additional safety for any remaining white hover effects */
+[data-radix-select-item]:not([data-state="checked"]):hover {
+  background: rgba(59, 130, 246, 0.6) !important;
+  color: #ffffff !important;
+}
